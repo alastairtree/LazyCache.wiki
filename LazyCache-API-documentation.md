@@ -9,7 +9,7 @@ The best way to use LazyCache is through the GetOrAdd method. It uses generics t
      // Get all products from the cache, or get from db and cache results
      var products = cache.GetOrAdd("all-products", () => dbContext.Products.ToList());
 
-### Change the default cache duration - absolute expiration
+### Change the cache duration - absolute expiration
 
     var products = cache.GetOrAdd("all-products", () => dbContext.Products.ToList(), DateTimeOffset.Now.AddMinutes(5));
 
