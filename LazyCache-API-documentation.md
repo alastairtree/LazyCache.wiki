@@ -65,3 +65,8 @@ If it is cached it will be removed, if not no error will be thrown
 
     // Remove the products from the cache
     cache.Remove("all-products");
+
+### Configuring the default cache duration of 20 minutes
+
+     // Change the default cache duration from 20 minutes to 3 minutes
+     var cache = new CachingService() { DefaultCacheDuration= 60 * 3 };
