@@ -50,3 +50,18 @@ You have add cache eviction delegates, priorities and more by using a `CacheItem
        RemovedCallback = args => log.Write("Products removed from cache")
     };
     cache.Add("all-products", products, policy);
+
+### Retrieve something from the cache manually
+If you have already cached something you can retrieve it, without the need for any type checking or casting, using `Get`. If its not cached null will be returned.
+
+    // Get the cache
+    IAppCache cache = new CachingService();
+
+    // Get product from the cache based on a key
+    var product = cache.Get<Product>("product-with-id-1");
+
+### Deleting/removing/clearing something from the cache
+If it is cached it will be removed, if not no error will be thrown
+
+    // Remove the products from the cache
+    cache.Remove("all-products");
