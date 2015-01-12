@@ -70,3 +70,7 @@ If it is cached it will be removed, if not no error will be thrown
 
      // Change the default cache duration from 20 minutes to 3 minutes
      var cache = new CachingService() { DefaultCacheDuration= 60 * 3 };
+
+## Extending LazyCache
+
+You can exntend the default behaviour easily enough, see [Extending LazyCache](Extending-LazyCache)
