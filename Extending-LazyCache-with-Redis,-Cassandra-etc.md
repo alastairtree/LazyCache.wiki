@@ -8,3 +8,9 @@ To extend the cache or use a cache library other than MemoryCache such as an Sql
      var cache = new CachingService(customObjectCache);
 
      // Now when we use cache it will use customObjectCache
+
+There are several open source implementations of object cache:
+
+FileCache: http://fc.codeplex.com/
+RedisCache: https://github.com/justinfinch/Redis-Object-Cache
+Cassandra: https://github.com/luckyllama/Lucky.Cassandra
