@@ -73,4 +73,4 @@ If it is cached it will be removed, if not no error will be thrown
 
 ## Extending LazyCache
 
-You can extend the default behaviour easily enough, see [Extending LazyCache](Extending-LazyCache)
+You can extend the default behaviour easily enough, see [Extending LazyCache](Extending-LazyCache-with-Redis,-Cassandra-etc)
