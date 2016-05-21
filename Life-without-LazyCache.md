@@ -6,7 +6,7 @@ If you have ever added caching to a c# application you probably wrote something 
     ObjectCache cache = MemoryCache.Default;
 
     //check if we have fetched the products before
-    products = cache["all-products"] as ICollection<Product>;
+    var products = cache["all-products"] as ICollection<Product>;
 
     if (products == null) // More than one thread can get inside here before products are cached!
     {
