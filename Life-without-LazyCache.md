@@ -19,7 +19,8 @@ If you have ever added caching to a c# application you probably wrote something 
 
     // Now actually do something with the products...
 
+This pattern of check cache > do something > add to cache quickly gets scattered across your application and is tedious and repetitive. 
 
-We can get rid of all this repetitive boilerplate code and fix the problem with multiple threads loading the products from the database several times in a high traffic website by using LazyCache.
+Lazy cache offers a tidy api to make this a simple one liner. In addition we handle the issue of multiple threads hitting your code at the same time and finding nothing in the cache for you, so you don't need to think about locking.
 
 
