@@ -2,9 +2,9 @@
 To make testing easier and to follow SOLID principles your code should not depend on an instance of CachingService. Instead you should depend upon the interface IAppCache and use a dependency injection container to pass you an instance of CachingService at runtime.
 
 If you want to unit test IAppCache you have three options
-* Use a real in memory cache - pass in new LazyCache.CachingService()
-* Use the built in mock - new MockCachingService() (See [source](https://github.com/alastairtree/LazyCache/blob/master/LazyCache/Mocks/MockCachingService.cs))
-* Use a mocking library like Moq - new Mock<IAppCache>()
+* Use a real in memory cache - use `new LazyCache.CachingService()`
+* Use the built in mock - use `new MockCachingService()` ([source code](https://github.com/alastairtree/LazyCache/blob/master/LazyCache/Mocks/MockCachingService.cs))
+* Use a mocking library like Moq - use `new Mock<IAppCache>()`
 
 
 ## Example unit test
@@ -28,7 +28,8 @@ public class DbTimeController : Controller
     [Route("api/dbtime")]
     public DbTimeEntity Get()
     {
-        var cachedDatabaseTime = cache.GetOrAdd("DbTimeController.Get", () => dbContext.GeDbTime());
+        var cachedDatabaseTime =
+              cache.GetOrAdd("DbTimeController.Get", () => dbContext.GeDbTime());
         return cachedDatabaseTime;
     }
 }
@@ -44,7 +45,8 @@ public void Get_ShouldFetchTheTimeFromTheDatabase_WhenNotInTheCache()
 {
     DbTimeEntity fakeEntity = new DbTimeEntity("2000-01-01");
     var fakeDatabaseContext = GetMyInMemoryDatabaseFake(fakeEntity);
-    DbTimeController controllerUnderTest = new DbTimeController(fakeDatabaseContext, new MockCachingService());
+    DbTimeController controllerUnderTest = 
+        new DbTimeController(fakeDatabaseContext, new MockCachingService());
 
     DbTimeEntity actual = controllerUnderTest.Get();
 
