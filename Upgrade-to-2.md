@@ -1,5 +1,5 @@
 
-LazyCache 2 now depende on NetStandard 2.0 so you will need to migrade the rest of your app to that/netcore2 first.
+LazyCache 2 now depende on NetStandard 2.0 so you will need to migrate the rest of your app to that/netcore2 first.
 
 1. Upgrade app to netstandard2.0 or netcore2 or above
 1. Remove System.Runtime.Caching package/dependecy (We have moved to Microsft.Extension.Caching.Memory)
