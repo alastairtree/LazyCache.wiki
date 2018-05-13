@@ -20,7 +20,7 @@ public void ConfigureServices(IServiceCollection services)
     services.AddDbContext<MyContext>(options => options.UseSqlServer("some db"));
     ....
 
-    // Register LazyCache - makes the IAppCache impelmentation
+    // Register LazyCache - makes the IAppCache implementation
     // CachingService available to your code
     services.AddLazyCache();
 }
@@ -42,7 +42,7 @@ Take IAppCache as a dependency in the constructor of the class in which you want
 
 ```
 
-Wrap the call you want to cache in a lamda and use the cache:
+Wrap the call you want to cache in a lambda and use the cache:
 
 
 ```csharp
