@@ -2,7 +2,7 @@ NOTE: This quickstart is for LazyCache version 2.x
 
 ## Using LazyCache with the Ninject dependency injection framework
 
-Add LazyCache.Ninject to your project (LazyCache.Ninject has a dependency on LazyCache so it should get installed automatically)
+Add [LazyCache.Ninject](https://www.nuget.org/packages/lazycache.ninject) to your project (LazyCache.Ninject has a dependency on LazyCache so it should get installed automatically)
 
 ```cmd
 dotnet add MyProject package LazyCache.Ninject
