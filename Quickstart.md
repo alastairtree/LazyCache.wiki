@@ -1,7 +1,32 @@
 
 NOTE: This quickstart is for LazyCache version 2.x
 
-## Using aspnet core and Microsoft.Extensions.DependencyInjection
+## Using Lazycache 2.0 (without dependency injection)
+
+Add LazyCache to your project
+
+```cmd
+dotnet add MyProject package LazyCache
+```
+
+Create a cache an use it:
+
+```csharp
+//Create my cache manually
+IAppCache cache = new CachingService(CachingService.DefaultCacheProvider);
+
+// define a func to get the products but do not Execute() it
+Func<IEnumerable<Product>> productGetter = () => dbContext.Products.ToList();
+
+/ get the results from the cache based on a unique key, or 
+// execute the func and cache the results
+var productsWithCaching = cache.GetOrAdd("HomeController.Get", productGetter);
+
+// use the cached results
+System.Console.WriteLine($"Found {productsWithCaching.Count} products");
+```
+
+## Using LazyCache.AspNetCore and Microsoft.Extensions.DependencyInjection
 
 Add LazyCache.AspNetCore to your project (LazyCache.AspNetCore has a dependency on LazyCache so it should get installed automatically)
 
