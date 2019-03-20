@@ -18,7 +18,7 @@ IAppCache cache = new CachingService(CachingService.DefaultCacheProvider);
 // define a func to get the products but do not Execute() it
 Func<IEnumerable<Product>> productGetter = () => dbContext.Products.ToList();
 
-/ get the results from the cache based on a unique key, or 
+// Either get the results from the cache based on a unique key, or 
 // execute the func and cache the results
 var productsWithCaching = cache.GetOrAdd("HomeController.Get", productGetter);
 
@@ -28,7 +28,8 @@ System.Console.WriteLine($"Found {productsWithCaching.Count} products");
 
 ## Using LazyCache.AspNetCore and Microsoft.Extensions.DependencyInjection
 
-Add LazyCache.AspNetCore to your project (LazyCache.AspNetCore has a dependency on LazyCache so it should get installed automatically)
+LazyCache is designed for dependency injection and has support for the IoC container Microsoft.Extensions.DependencyInjection in the LazyCache.AspNetCore project.
+Add LazyCache.AspNetCore to your project (LazyCache.AspNetCore has a dependency on LazyCache so that will get installed automatically if not already)
 
 ```cmd
 dotnet add MyProject package LazyCache.AspNetCore
