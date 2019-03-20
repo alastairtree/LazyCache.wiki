@@ -1,7 +1,10 @@
 
 NOTE: This quickstart is for LazyCache version 2.x
 
-## Using Lazycache 2.0 (without dependency injection)
+* [Quickstart without dependecy injection](#using-lazycache-without-dependency-injection)
+* [Quickstart with dependecy injection](#using-lazycache-aspnetcore-and-microsoft-extensions-dependencyinjection)
+
+## Using Lazycache without dependency injection
 
 Add LazyCache to your project
 
@@ -13,7 +16,7 @@ Create a cache an use it:
 
 ```csharp
 //Create my cache manually
-IAppCache cache = new CachingService(CachingService.DefaultCacheProvider);
+IAppCache cache = new CachingService();
 
 // define a func to get the products but do not Execute() it
 Func<IEnumerable<Product>> productGetter = () => dbContext.Products.ToList();
@@ -69,7 +72,6 @@ Take IAppCache as a dependency in the constructor of the class in which you want
 ```
 
 Wrap the call you want to cache in a lambda and use the cache:
-
 
 ```csharp
 [HttpGet]
