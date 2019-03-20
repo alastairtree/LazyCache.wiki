@@ -3,7 +3,7 @@
 LazyCache is a developer friendly in-memory cache based on Microsft MemoryCache.
 
 * [QuickStart](Quickstart)
-* [LazyCache 2.0.0 Documentation](LazyCache-API-documentation)
+* [LazyCache 2.0.0 Documentation](API-documentation-(v-2.x))
 * [Unit testing guide](Unit-testing-code-using-LazyCache)
 * [Upgrade guide from LazyCache 0.7 to LazyCache 2.x](upgrade-to-2)
 * [LazyCache 0.x - 1.x Documentation](API-documentation-(v-0.7.x))
