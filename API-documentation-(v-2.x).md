@@ -102,8 +102,7 @@ Get notified when something is removed, set cache entry priorities and more by u
 // Add products to the cache with an unremovable custom cache priority
 // add a custom eviction callback
 var options = new MemoryCacheEntryOptions(){ 
-   Priority = CacheItemPriority.NotRemovable, 
-   RemovedCallback = args => log.Write("Products removed from cache")
+   Priority = CacheItemPriority.NotRemovable
 };
 options.RegisterPostEvictionCallback((key, value, reason, state) =>
 {
@@ -112,22 +111,16 @@ options.RegisterPostEvictionCallback((key, value, reason, state) =>
 cache.Add("all-products", products, options);
 ```
 
-If you need the last version of your cached data, you can access it by implementing a callback delegate that accepts a `CacheEntryRemovedArguments` argument.
+If you need the last version of your cached data, you can access it by as the second parameter of the callback delegate:
 
 ```csharp
-private void OnCacheExpired(CacheEntryRemovedArguments arguments)
+var options = new MemoryCacheEntryOptions
 {
-   var productsBeingRemovedFromCache = (List<Product>)arguments.CacheItem.Value;
-}
-```
-
-And then registering the callback as part of your cache policy
-
-```csharp
-var policy = new CacheItemPolicy(){ 
-    RemovedCallback = OnCacheExpired
-};
-cache.Add("all-products", products, policy);
+    AbsoluteExpiration = DateTimeOffset.Now.AddMilliseconds(100) // about to expire!
+}.RegisterPostEvictionCallback(
+    (key, value, reason, state) => Debug.Write("this value has just been removed: " + value.ToString())
+);
+cache.Add("all-products", products, options);
 ```
 
 ### Retrieve something from the cache manually
