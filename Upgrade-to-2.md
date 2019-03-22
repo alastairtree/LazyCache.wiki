@@ -7,15 +7,14 @@ LazyCache 2 now depends on NetStandard 2.0 so you will need to migrate the rest 
    To access the provider use IAppCache.CacheProvider instead. 
 1. If using aspnet core or Microsoft.Extensions.DependecyInjection add package LazyCache.AspNetCore for easy dependency injection registration  and add `ServiceCollection.AddLazyCache()` to your startup.cs;
 1. If not using Microsoft.Extensions.DependecyInjection then add package LazyCache 2.x or above.
-1. If not using DI the default constructor is no longer recommended. Change code the creates the cache to the following:
-
-       IAppCache cache = new CachingService(CachingService.DefaultCacheProvider); 
-
 1. If using a different default cache period use the following to change the seconds in the cache, as it is no longer in the constructor
 
        IAppCache cache = new CachingService(CachingService.DefaultCacheProvider);
        cache.DefaultCachePolicy.DefaultCacheDurationSeconds = 60 * 3; //3mins
 
-1. Try and run your app, fix any compiler issues
 1. Fix compiler warnings - note we have changed from CacheItemPolicy to MemoryCacheEntryOptions. RemovedCallback is now PostEvictionCallbacks.
+1. Try and run your app, and *lean on the compiler* to help fix any breaking change
+
+Spot anything else? Please edit this wiki!
+
 
