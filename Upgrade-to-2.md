@@ -4,7 +4,7 @@ LazyCache 2 now depends on NetStandard 2.0 so you will need to migrate the rest 
 1. Upgrade app to netstandard2.0 or netcore2 or above
 1. Remove System.Runtime.Caching package/dependecy (We have moved to Microsoft.Extensions.Caching.Memory)
 1. Remove references to IAppCache.ObjectCache as Lazycache has changed to a cache provider model. 
-   To access the provider use IAppCache.CacheProvider instead. 
+   To access the provider use IAppCache.CacheProvider instead. If you are iterating over the keys in IObjectCache (say to remove a range of them) then you will no longer be bale to. See #66 for more information on addressing this.
 1. If using aspnet core or Microsoft.Extensions.DependecyInjection add package LazyCache.AspNetCore for easy dependency injection registration  and add `ServiceCollection.AddLazyCache()` to your startup.cs;
 1. If not using Microsoft.Extensions.DependecyInjection then add package LazyCache 2.x or above.
 1. If using a different default cache period use the following to change the seconds in the cache, as it is no longer in the constructor
