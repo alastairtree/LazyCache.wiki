@@ -1,5 +1,5 @@
 
-**NOTE: This is for LazyCache 0.7 or lower. For LazyCache v2+ users consider switching to [IDistributedCache](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-2.2)**
+**NOTE: This is for LazyCache 0.7 or lower. For LazyCache v2+ users, you should consider switching away from LazyCache to [IDistributedCache](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-2.2)**
 
 To extend the cache or use a cache library other than MemoryCache such as an Sql Server cache (say) just implement ObjectCache and pass it into the constructor.
 ```csharp
