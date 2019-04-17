@@ -63,7 +63,7 @@ Take IAppCache as a dependency in the constructor of the class in which you want
     private readonly IAppCache cache;
     private readonly ProductDbContext dbContext;
 
-    public DbTimeController(ProductDbContext dbContext, IAppCache cache)
+    public HomeController(ProductDbContext dbContext, IAppCache cache)
     {
         this.dbContext = dbContext;
         this.cache = cache;
