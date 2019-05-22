@@ -95,6 +95,18 @@ cache.Add("all-products", products, DateTimeOffset.Now.AddMinutes(1));
 cache.Add("all-products", products, new TimeSpan(0, 5, 0));
 ```
 
+### (Get or) add an item to the cache for duration defined when you generate the item to cache
+
+```csharp
+cache.GetOrAdd("some-key", entry => {
+    var thingWithAnExpiryDate = GetTheThingToCache();
+    DateTimeOffset expiryDate = thingWithAnExpiryDate.Expires;
+    // can set expiry date using a DateTimeOffset or a TimeSpan from now.
+    entry.SetAbsoluteExpiration(expiryDate);
+    return thingWithAnExpiryDate;
+});
+```
+
 ### Custom cache policies
 Get notified when something is removed, set cache entry priorities and more by using a `MemoryCacheEntryOptions`
 
