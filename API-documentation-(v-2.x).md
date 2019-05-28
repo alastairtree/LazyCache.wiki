@@ -45,10 +45,14 @@ var products = cache.GetOrAdd("all-products", () => dbContext.Products.ToList(),
 ```csharp
 var products = cache.GetOrAdd("all-products", () => dbContext.Products.ToList(), TimeSpan.FromMinutes(5));
 ```
+### Should I use GetOrAdd or GetOrAddAsync?
+
+If the thing you are caching is fetched asynchronously, i.e. it returns a `Task<Something>` you should use `GetOrAddAsync()`.
+If the thing you are caching is fetched synchronously, i.e. it does not return as task, you should use `GetOrAdd()`.
 
 ### GetOrAdd an Async delegate/Task to the cache
 
-In this example we demonstrate using lazy cache to cache an async Entity Framework query inside a webapi controller:
+Use GetOrAddAsync to cache tasks. In this example we demonstrate using lazy cache to cache an async Entity Framework query inside a webapi controller:
 
 ```csharp
 [HttpGet]
