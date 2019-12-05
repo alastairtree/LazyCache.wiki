@@ -38,7 +38,7 @@ Add LazyCache.AspNetCore to your project (LazyCache.AspNetCore has a dependency 
 dotnet add MyProject package LazyCache.AspNetCore
 ```
 
-Add the LazyCache services in you aspnet core Startup.cs
+Add the LazyCache services in your aspnet core Startup.cs
 
 ```csharp
  // This method gets called by the runtime. Use this method to add services.
