@@ -118,7 +118,7 @@ Get notified when something is removed, set cache entry priorities and more by u
 // Add products to the cache with an unremovable custom cache priority
 // add a custom eviction callback
 var options = new MemoryCacheEntryOptions(){ 
-   Priority = CacheItemPriority.NotRemovable
+   Priority = CacheItemPriority.NeverRemove
 };
 options.RegisterPostEvictionCallback((key, value, reason, state) =>
 {
