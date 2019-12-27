@@ -11,19 +11,22 @@ This is demonstrated in the following example:
 ```csharp
 IAppCache cache = new CachingService();
 
-var cacheResult1 = cache.GetOrAdd("SomeLongCacheKey", () => new ExampleClass() { Message = "Hello" );
+var cacheResult1 = cache.GetOrAdd("SomeLongCacheKey", 
+  () => new ExampleClass() { Message = "Hello" );
 
 // prints 'Hello'
 Console.WriteLine(cacheResult1.Message);
            
-var cacheResult2 = cache.GetOrAdd("SomeLongCacheKey", () => new ExampleClass() { Message = "Nope - already cached" );
+var cacheResult2 = cache.GetOrAdd("SomeLongCacheKey", 
+  () => new ExampleClass() { Message = "Nope - already cached" );
 
 // prints 'Hello' from the first cached result
 Console.WriteLine(cacheResult2.Message);
            
 // changing the original cached object outside LazyCache
 cacheResult1.Message = "Hola"; 
-var cacheResult3 = cache.GetOrAdd("SomeLongCacheKey", () => new ExampleClass() { Message = "Still nope" );
+var cacheResult3 = cache.GetOrAdd("SomeLongCacheKey", 
+  () => new ExampleClass() { Message = "Still nope" );
 
 // prints 'Hola'
 Console.WriteLine(cacheResult3.Message);
