@@ -1,6 +1,6 @@
 ### Create a minimal reproducable example of the problem
 
-To get help with your issue it will assist if others can recreate your problem easily. The simplest way to to that is to create a tiny console app that reproduces the problem you are having. Use the dotnet CLI and the code below as a starting point, and then file an issue here (slow response time - usually just the author!) or on stack overflow (faster - lots more people!).
+To get help with your issue it will make it much easier for others to help you if they can recreate your problem easily themselves without having all your application code. The simplest way to to that is to create a tiny console app that reproduces the problem you are having. Use the dotnet CLI and the code below as a starting point, and then file an issue here (slow response time - usually just the author!) or on stack overflow (faster - lots more people!). Often the process of doing this helps you to solve your own problem as an added bonus.
 
 
 ```cmd
@@ -31,6 +31,8 @@ namespace minimal_repro
 }
 
 ```
+
+## Common issues
 
 ### In-memory caching will always cache by reference to the object
 
