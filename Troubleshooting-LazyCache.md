@@ -1,3 +1,37 @@
+### Create a minimal reproducable example of the problem
+
+To get help with your issue it will assist if others can recreate your problem easily. The simplest way to to that is to create a tiny console app that reproduces the problem you are having. Use the dotnet CLI and the code below as a starting point, and then file an issue here (slow response time - usually just the author!) or on stack overflow (faster - lots more people!).
+
+
+```cmd
+makedir minimal_repro
+cd minimal_repro
+dotnet new console
+dotnet add package lazycache
+```
+
+And then in `Program.cs` place the following:
+```csharp
+using System;
+using LazyCache;
+
+namespace minimal_repro
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            IAppCache cache = new CachingService();
+            var result = cache.GetOrAdd("key", () => {
+                Console.WriteLine("Hello from the cache!");
+                return new object();
+            });
+            Console.ReadLine();        }
+    }
+}
+
+```
+
 ### In-memory caching will always cache by reference to the object
 
 LazyCache uses [microsoft.extensions.caching.memory](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/memory) to actually cache your objects. This means that if you ask LazyCache to cache your object it will hold onto a reference to it (stopping it being garbage collected) and return the reference to the same instance of the object next time you ask for it.
