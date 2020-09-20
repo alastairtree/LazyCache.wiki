@@ -274,6 +274,6 @@ MemoryCacheEntryOptions GetOptions()
 }
 
 // Get products and auto refresh them every 30s
-var products sut.GetOrAdd(key, () => GetStuff(), GetOptions());
+var products sut.GetOrAdd(key, () => GetProducts(), GetOptions());
 
 ```
