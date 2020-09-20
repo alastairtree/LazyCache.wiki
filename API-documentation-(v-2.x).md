@@ -164,3 +164,51 @@ cache.Remove("all-products");
 // Change the default cache duration from 20 minutes to 3 minutes
 var cache = new CachingService() { DefaultCachePolicy.DefaultCacheDurationSeconds = 60 * 3 };
 ```
+
+### Empty the entire cache
+
+Generally this is a code smell - you should remove unwanted items by key. But if you really need to this can be achieved by disposing the implementation of `ICacheProvider` which is typically the `MemoryCacheProvider` and then creating a new instance of `CachingService` with a new provider instance.
+   
+```csharp
+// Say I already have a cache that I want to dispose:
+IAppCache cache = new CachingService();
+ 
+// now I dispose the provider to clear the cache:
+cache.CacheProvider.Dispose()
+
+// Need to create a new provider to replace the disposed one
+var provider = new MemoryCacheProvider(
+                            new MemoryCache(
+                               new MemoryCacheOptions()));
+
+// create a new cache instance with the new provider
+cache = new CachingService(provider);
+```
+
+### ExpirationMode & Immediate cache eviction (LazyCache 2.1 upwards)
+
+There are 2 options to configure how LazyCache evicts items from the cache:
+ - ExpirationMode.LazyExpiration (the default) which removes expired cache items when they are next accessed by key, if they have expired. This is Lazy and uses the least resources.
+ - ExpirationMode.ImmediateExpiration which uses a timer to remove items from the cache as soon as they expire (and so is more resource intensive)
+
+To use immediate expiration:
+
+```csharp
+var result= await cache.GetOrAddAsync(
+    "someKey", 
+    () => GetStuff(), 
+    DateTimeOffset.UtcNow.AddSeconds(100), 
+    ExpirationMode.ImmediateExpiration);
+```
+
+And this can also be configured on the `LazyCacheEntryOptions` options object when more complex cache item config is required:
+
+```csharp
+var result= await cache.GetOrAddAsync(
+    "someKey", 
+    entry => GetStuff(), 
+    LazyCacheEntryOptions
+      .WithImmediateAbsoluteExpiration(TimeSpan.FromSeconds(10))
+      .RegisterPostEvictionCallback((key, value, reason, state) => Console.WriteLine("cache item immediately evicted on expiry!"))
+  );
+```
