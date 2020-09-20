@@ -169,6 +169,8 @@ var cache = new CachingService() { DefaultCachePolicy.DefaultCacheDurationSecond
 
 Generally this is a code smell - you should remove unwanted items by key. But if you really need to this can be achieved by disposing the implementation of `ICacheProvider` which is typically the `MemoryCacheProvider` and then creating a new instance of `CachingService` with a new provider instance.
    
+* Method 1 - Dispose *
+
 ```csharp
 // Say I already have a cache that I want to dispose:
 IAppCache cache = new CachingService();
@@ -183,6 +185,32 @@ var provider = new MemoryCacheProvider(
 
 // create a new cache instance with the new provider
 cache = new CachingService(provider);
+```
+
+* Method 2 - Cancellation Tokens (could also be used to dispose a range of items)*
+
+```csharp
+// Say I already have a cache:
+IAppCache cache = new CachingService();
+
+// I need a cancellation token to link every single cache item to the same cancellation event
+// this instance must be shared everywhere you add stuff to the cache - a singleton
+var sharedExpiryTokenSource = new CancellationTokenSource(); // IDisposable!
+
+// add first item to the cache and link to the global expiry token
+var expireToken1 = new CancellationChangeToken(sharedExpiryTokenSource.Token);
+var options1 = new MemoryCacheEntryOptions()
+                   .AddExpirationToken(expireToken)
+var product1 = cache.GetOrAdd($"Products-1", () => dbContext.Products.GetAsync(1), options1);
+
+// add second item to the cache and link to the same expiry token
+var options2 = new MemoryCacheEntryOptions()
+                   .AddExpirationToken(new CancellationChangeToken(sharedExpiryTokenSource.Token))
+var product2 = cache.GetOrAdd($"Products-2", () => dbContext.Products.GetAsync(2), options2);
+
+// And now later on I can remove both products from the cache by cancelling on the shared token
+sharedExpiryTokenSource.Cancel();
+
 ```
 
 ### ExpirationMode & Immediate cache eviction (LazyCache 2.1 upwards)
