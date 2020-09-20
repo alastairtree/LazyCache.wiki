@@ -169,7 +169,7 @@ var cache = new CachingService() { DefaultCachePolicy.DefaultCacheDurationSecond
 
 Generally this is a code smell - you should remove unwanted items by key. But if you really need to this can be achieved by disposing the implementation of `ICacheProvider` which is typically the `MemoryCacheProvider` and then creating a new instance of `CachingService` with a new provider instance.
    
-* Method 1 - Dispose *
+**Method 1 - Dispose**
 
 ```csharp
 // Say I already have a cache that I want to dispose:
@@ -187,7 +187,7 @@ var provider = new MemoryCacheProvider(
 cache = new CachingService(provider);
 ```
 
-* Method 2 - Cancellation Tokens (could also be used to dispose a range of items)*
+**Method 2 - Cancellation Tokens (could also be used to dispose a range of items)**
 
 ```csharp
 // Say I already have a cache:
