@@ -249,13 +249,13 @@ Sometimes you may want to proactively repopulate the cached items on a schedule 
 var key = "someKey";
 var refreshInterval = TimeSpan.FromSeconds(30);
 
-// this is the Func what we are caching 
+// this Local Function is the Func whoose results we are caching
 Product[] GetProducts()
 {
     return ....
 }
 
-// this Function sets up options that will recreate the cache entry on eviction
+// this Local Function builds options that will trigger a refresh of the cache entry immediately on expiry
 MemoryCacheEntryOptions GetOptions()
 {
     //ensure the cache item expires exactly on 30s (and not lazily on the next access)
