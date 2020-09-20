@@ -240,3 +240,40 @@ var result= await cache.GetOrAddAsync(
       .RegisterPostEvictionCallback((key, value, reason, state) => Console.WriteLine("cache item immediately evicted on expiry!"))
   );
 ```
+
+### Using ImmediateExpiration and RegisterPostEvictionCallback to refresh the cache automatically
+
+Sometimes you may want to proactively repopulate the cached items on a schedule before they are requested again. This can be achieved using the ImmediateExpiration feature in combination with a callback as shown below:
+
+```csharp
+var key = "someKey";
+var refreshInterval = TimeSpan.FromSeconds(30);
+
+// this is the Func what we are caching 
+Product[] GetProducts()
+{
+    return ....
+}
+
+// this Function sets up options that will recreate the cache entry on eviction
+MemoryCacheEntryOptions GetOptions()
+{
+    //ensure the cache item expires exactly on 30s (and not lazily on the next access)
+    var options = new LazyCacheEntryOptions()
+        .SetAbsoluteExpiration(refreshInterval, ExpirationMode.ImmediateExpiration);
+
+    // as soon as it expires, re-add it to the cache
+    options.RegisterPostEvictionCallback((keyEvicted, value, reason, state) =>
+    {
+        // dont re-add if running out of memory or it was forcibly removed
+        if (reason == EvictionReason.Expired  || reason == EvictionReason.TokenExpired) {
+            sut.GetOrAdd(key, _ => GetProducts(), GetOptions()); //calls itself to get another set of options!
+        }
+    });
+    return options;
+}
+
+// Get products and auto refresh them every 30s
+var products sut.GetOrAdd(key, () => GetStuff(), GetOptions());
+
+```
