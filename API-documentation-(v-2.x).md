@@ -139,6 +139,29 @@ var options = new MemoryCacheEntryOptions
 cache.Add("all-products", products, options);
 ```
 
+### Caching items that should not expire
+
+To cache a single item so that it is never removed from the cache:
+
+```csharp
+// Add products to the cache with an unremovable custom cache priority
+var options = new MemoryCacheEntryOptions(){ 
+   Priority = CacheItemPriority.NeverRemove
+};
+cache.Add("all-products", products, options);
+```
+
+If you want to change the LazyCache defaults so that unless specified otherwise items are cached forever you can just set the default duration to a really big number:
+
+```csharp
+var myCachingService = new CachingService(); //Better to use Dependency Injection and a singleton
+
+myCachingService.DefaultCachePolicy = new CacheDefaults
+{
+  DefaultCacheDurationSeconds = int.MaxValue // 60+ years
+}
+```
+
 ### Retrieve something from the cache manually
 If you have already cached something you can retrieve it, without the need for any type checking or casting, using `Get`. If its not cached null will be returned.
 
