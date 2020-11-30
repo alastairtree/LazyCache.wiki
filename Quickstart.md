@@ -1,8 +1,8 @@
 
 NOTE: This quickstart is for LazyCache version 2.x
 
-* [Quickstart without dependecy injection](#using-lazycache-without-dependency-injection)
-* [Quickstart with dependecy injection](#using-lazycacheaspnetcore-and-microsoftextensionsdependencyinjection)
+* [Quickstart without dependency injection](#using-lazycache-without-dependency-injection)
+* [Quickstart with dependency injection](#using-lazycacheaspnetcore-and-microsoftextensionsdependencyinjection)
 
 ## Using Lazycache without dependency injection
 
