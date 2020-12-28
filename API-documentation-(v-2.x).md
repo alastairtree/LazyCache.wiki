@@ -236,11 +236,11 @@ sharedExpiryTokenSource.Cancel();
 
 ```
 
-### ExpirationMode & Immediate cache eviction (LazyCache 2.1 upwards)
+### ExpirationMode & evicting items from the cache as soon as they expire (LazyCache 2.1 upwards)
 
 There are 2 options to configure how LazyCache evicts items from the cache:
  - ExpirationMode.LazyExpiration (the default) which removes expired cache items when they are next accessed by key, if they have expired. This is Lazy and uses the least resources.
- - ExpirationMode.ImmediateEviction which uses a timer to remove items from the cache as soon as they expire (and so is more resource intensive)
+ - ExpirationMode.ImmediateExpiration which uses a timer to remove items from the cache as soon as they expire (and so is more resource intensive)
 
 To use immediate expiration:
 
@@ -249,7 +249,7 @@ var result= await cache.GetOrAddAsync(
     "someKey", 
     () => GetStuff(), 
     DateTimeOffset.UtcNow.AddSeconds(100), 
-    ExpirationMode.ImmediateEviction);
+    ExpirationMode.ImmediateExpiration);
 ```
 
 And this can also be configured on the `LazyCacheEntryOptions` options object when more complex cache item config is required:
@@ -264,7 +264,7 @@ var result= await cache.GetOrAddAsync(
   );
 ```
 
-### Using ImmediateExpiration and RegisterPostEvictionCallback to refresh the cache automatically
+### Using ImmediateExpiration and RegisterPostEvictionCallback to refresh a cached item automatically
 
 Sometimes you may want to proactively repopulate the cached items on a schedule before they are requested again. This can be achieved using the ImmediateExpiration feature in combination with a callback as shown below:
 
@@ -283,7 +283,7 @@ MemoryCacheEntryOptions GetOptions()
 {
     //ensure the cache item expires exactly on 30s (and not lazily on the next access)
     var options = new LazyCacheEntryOptions()
-        .SetAbsoluteExpiration(refreshInterval, ExpirationMode.ImmediateEviction);
+        .SetAbsoluteExpiration(refreshInterval, ExpirationMode.ImmediateExpiration);
 
     // as soon as it expires, re-add it to the cache
     options.RegisterPostEvictionCallback((keyEvicted, value, reason, state) =>
