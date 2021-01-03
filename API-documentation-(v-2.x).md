@@ -105,8 +105,8 @@ cache.Add("all-products", products, new TimeSpan(0, 5, 0));
 cache.GetOrAdd("some-key", entry => {
     var thingWithAnExpiryDate = GetTheThingToCache();
     DateTimeOffset expiryDate = thingWithAnExpiryDate.Expires;
-    // can set expiry date using a DateTimeOffset or a TimeSpan from now.
-    entry.SetAbsoluteExpiration(expiryDate);
+    // can set expiry date using a DateTimeOffset (or a TimeSpan with RelativeToNow variant)
+    entry.AbsoluteExpiration = expiryDate;
     return thingWithAnExpiryDate;
 });
 ```
