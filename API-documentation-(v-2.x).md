@@ -199,7 +199,7 @@ Generally this is a code smell - you should remove unwanted items by key. But if
 IAppCache cache = new CachingService();
  
 // now I dispose the provider to clear the cache:
-cache.CacheProvider.Dispose()
+cache.CacheProvider.Dispose();
 
 // Need to create a new provider to replace the disposed one
 var provider = new MemoryCacheProvider(
