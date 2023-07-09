@@ -4,7 +4,7 @@ See [QuickStart](Quickstart) docs
 
 ## LazyCache API documentation
 
-### Geting started
+### Getting started
 The best way to use LazyCache is through the GetOrAdd method. It uses generics to save you any type casting hassle and a Func to ensure you only call you cacheable delegate once.
     
 ```csharp    
