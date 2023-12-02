@@ -289,7 +289,7 @@ MemoryCacheEntryOptions GetOptions()
     options.RegisterPostEvictionCallback((keyEvicted, value, reason, state) =>
     {
         // dont re-add if running out of memory or it was forcibly removed
-        if (reason == EvictionReason.Expired  || reason == EvictionReason.TokenExpired) {
+        if (reason == EvictionReason.Expired || reason == EvictionReason.TokenExpired) {
             sut.GetOrAdd(key, _ => GetProducts(), GetOptions()); //calls itself to get another set of options!
         }
     });
